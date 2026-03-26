@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Firebase Real-Time Chat (2 Users)</title>
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, onSnapshot, addDoc, query, orderBy, serverTimestamp, limit } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        window.firebaseExports = { initializeApp, getFirestore, collection, onSnapshot, addDoc, query, orderBy, serverTimestamp, limit };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="chat-container">
+            <!-- User Selection -->
+            <div id="user-selection" class="user-selection">
+                <h1>🔥 Real-Time Chat</h1>
+                <p>Choose your username:</p>
+                <input type="text" id="username" placeholder="Enter your name" maxlength="15">
+                <div class="user-buttons">
+                    <button onclick="joinAs('User 1')">👤 User 1</button>
+                    <button onclick="joinAs('User 2')">👥 User 2</button>
+                </div>
+                <div style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                    Messages sync instantly across browsers!
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div id="chat-interface" class="chat-interface hidden">
+                <div class="chat-header">
+                    <span id="current-user"></span>
+                    <span class="status" id="connection-status">Connecting to Firebase...</span>
+                </div>
+                
+                <div class="messages" id="messages">
+                    <div class="welcome-message">
+                        <div class="message-bubble" style="background: #e3f2fd; color: #1976d2; text-align: center;">
+                            💬 Welcome to real-time chat! Start typing...
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message-input">
+                    <input type="text" id="message-input" placeholder="Type your message..." maxlength="500">
+                    <button id="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
